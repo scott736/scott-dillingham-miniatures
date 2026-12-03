@@ -168,6 +168,15 @@ function checkRedirects() {
   if (!text.includes('hero-workshop.webp') || !text.includes('bonsai.webp')) {
     fail('_redirects must alias retired workshop hero to bonsai.webp');
   }
+  const headersFile = join(root, 'public/_headers');
+  if (!existsSync(headersFile)) {
+    fail('missing public/_headers');
+    return;
+  }
+  const headers = readFileSync(headersFile, 'utf8');
+  if (/\/terms-of-service\/?\s*\n\s*X-Robots-Tag:\s*noindex/i.test(headers)) {
+    fail('_headers must not noindex /terms-of-service');
+  }
 }
 
 function checkDistExtras() {
