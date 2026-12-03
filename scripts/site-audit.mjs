@@ -224,9 +224,7 @@ function checkDistExtras() {
     }
     if (!xml.includes('/commissions/')) fail('sitemap missing /commissions/');
     if (!xml.includes('/visit/')) fail('sitemap missing /visit/');
-    if (xml.includes('/terms-of-service')) {
-      fail('sitemap must not include noindex /terms-of-service');
-    }
+    if (!xml.includes('/terms-of-service/')) fail('sitemap missing /terms-of-service/');
     if (xml.includes('/404')) fail('sitemap must not include 404');
     if (xml.includes('/api/')) fail('sitemap must not include /api/');
   }
@@ -378,11 +376,7 @@ if (distDir) {
   checkHtml('blog', readPage('/blog'), { maxTitle: 70, maxDesc: 170 });
   checkHtml('contact', readPage('/contact'), { maxTitle: 70, maxDesc: 170 });
   checkHtml('privacy', readPage('/privacy-policy'), { maxTitle: 70, maxDesc: 170 });
-  checkHtml('terms', readPage('/terms-of-service'), {
-    maxTitle: 70,
-    maxDesc: 170,
-    noindex: true,
-  });
+  checkHtml('terms', readPage('/terms-of-service'), { maxTitle: 70, maxDesc: 170 });
   const nf = join(root, distDir, '404.html');
   if (existsSync(nf)) {
     const html = readFileSync(nf, 'utf8');

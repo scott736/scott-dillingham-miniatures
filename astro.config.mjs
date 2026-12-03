@@ -64,6 +64,7 @@ const PAGE_LASTMOD = {
   '/visit': '2026-10-01',
   '/image-license': '2026-08-31',
   '/privacy-policy': '2025-01-14',
+  '/terms-of-service': '2025-01-14',
 };
 
 // https://astro.build/config
@@ -83,7 +84,6 @@ export default defineConfig({
         !page.includes('/api/') &&
         !page.includes('/rss.xml') &&
         !page.includes('/message-sent') &&
-        !page.includes('/terms-of-service') &&
         !page.includes('/.well-known/'),
       serialize: (item) => {
         const url = item.url.replace(/\/$/, '') || 'https://scottdillinghamminiatures.com';
@@ -123,7 +123,11 @@ export default defineConfig({
         if (url.endsWith('/contact')) {
           return { ...item, changefreq: monthly, priority: 0.7, lastmod };
         }
-        if (url.endsWith('/image-license') || url.endsWith('/privacy-policy')) {
+        if (
+          url.endsWith('/image-license') ||
+          url.endsWith('/privacy-policy') ||
+          url.endsWith('/terms-of-service')
+        ) {
           return { ...item, changefreq: monthly, priority: 0.5, lastmod };
         }
         return { ...item, changefreq: monthly, priority: 0.5, lastmod };
